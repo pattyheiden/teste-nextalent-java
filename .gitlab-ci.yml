@@ -1,0 +1,13 @@
+image: maven:3.9.11-eclipse-temurin-17
+
+stages:
+  - build
+
+build-api:
+  stage: build
+  script:
+    - mvn -B -DskipTests package
+  artifacts:
+    paths:
+      - target/backend-java-0.1.0-SNAPSHOT.jar
+    expire_in: 7 days
